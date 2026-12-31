@@ -1,0 +1,16 @@
+{
+    "project": "CarePoint",
+    "mission": "Mission F - Data Quality Framework",
+    "execution_time": "2026-12-31T14:08:33",
+    "total_sources": 11,
+    "total_records": 46456,
+    "accepted_records": 46456,
+    "rejected_records": 0,
+    "duplicate_records": 0,
+    "unresolved_records": 0,
+    "critical_issues": 0,
+    "warning_issues": 2589,
+    "quality_score_percent": 100.0,
+    "publication_status": "APPROVED",
+    "trusted_publication_allowed": true
+}
