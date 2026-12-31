@@ -1,0 +1,514 @@
+2026-12-31 12:13:33,984 | INFO | Healthcare ETL started. Batch ID: BATCH-20261231121333
+2026-12-31 12:13:33,984 | INFO | Processing dataset: department_master
+2026-12-31 12:13:34,099 | INFO | department_master: extracted 10 rows
+2026-12-31 12:13:34,134 | ERROR | department_master failed: 1366 (HY000): Incorrect integer value: 'Y' for column 'active_flag' at row 1
+Traceback (most recent call last):
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Incorrect integer value: 'Y' for column 'active_flag' at row 1
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\day_10\mission_d\main.py", line 169, in process_dataset
+    inserted, updated = load_rows(
+                        ~~~~~~~~~^
+        settings["target_table"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        valid_rows
+        ^^^^^^^^^^
+    )
+    ^
+  File "D:\day_10\mission_d\load\load.py", line 37, in load_rows
+    cursor.executemany(
+    ~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+        [tuple(row[col] for col in columns) for row in rows]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.DatabaseError: 1366 (HY000): Incorrect integer value: 'Y' for column 'active_flag' at row 1
+2026-12-31 12:13:34,140 | ERROR | ETL pipeline failed: 1366 (HY000): Incorrect integer value: 'Y' for column 'active_flag' at row 1
+2026-12-31 12:14:32,242 | INFO | Healthcare ETL started. Batch ID: BATCH-20261231121432
+2026-12-31 12:14:32,243 | INFO | Processing dataset: department_master
+2026-12-31 12:14:32,588 | INFO | department_master: extracted 10 rows
+2026-12-31 12:14:32,657 | INFO | department_master completed: read=10 inserted=0 updated=10 rejected=0
+2026-12-31 12:14:32,657 | INFO | Processing dataset: doctor_master
+2026-12-31 12:14:32,721 | INFO | doctor_master: extracted 63 rows
+2026-12-31 12:14:32,846 | INFO | doctor_master completed: read=63 inserted=0 updated=63 rejected=0
+2026-12-31 12:14:32,846 | INFO | Processing dataset: patient_master
+2026-12-31 12:14:32,907 | INFO | patient_master: extracted 5415 rows
+2026-12-31 12:14:33,107 | ERROR | patient_master failed: Validation threshold failed for patient_master: 91.93% valid
+Traceback (most recent call last):
+  File "D:\day_10\mission_d\main.py", line 130, in process_dataset
+    valid_rows, rejected_rows = transform_rows(
+                                ~~~~~~~~~~~~~~^
+        rows,
+        ^^^^^
+        dataset_name,
+        ^^^^^^^^^^^^^
+        CONFIG["validation_threshold"]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\day_10\mission_d\transform\transform.py", line 79, in transform_rows
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Validation threshold failed for patient_master: 91.93% valid
+2026-12-31 12:14:33,108 | ERROR | ETL pipeline failed: Validation threshold failed for patient_master: 91.93% valid
+2026-12-31 12:15:51,526 | INFO | Healthcare ETL started. Batch ID: BATCH-20261231121551
+2026-12-31 12:15:51,526 | INFO | Processing dataset: department_master
+2026-12-31 12:15:51,784 | INFO | department_master: extracted 10 rows
+2026-12-31 12:15:51,837 | INFO | department_master completed: read=10 inserted=0 updated=10 rejected=0
+2026-12-31 12:15:51,838 | INFO | Processing dataset: doctor_master
+2026-12-31 12:15:51,858 | INFO | doctor_master: extracted 63 rows
+2026-12-31 12:15:52,034 | INFO | doctor_master completed: read=63 inserted=0 updated=63 rejected=0
+2026-12-31 12:15:52,034 | INFO | Processing dataset: patient_master
+2026-12-31 12:15:52,107 | INFO | patient_master: extracted 5415 rows
+2026-12-31 12:15:52,673 | ERROR | patient_master failed: Validation threshold failed for patient_master: 92.54% valid
+Traceback (most recent call last):
+  File "D:\day_10\mission_d\main.py", line 130, in process_dataset
+    valid_rows, rejected_rows = transform_rows(
+                                ~~~~~~~~~~~~~~^
+        rows,
+        ^^^^^
+        dataset_name,
+        ^^^^^^^^^^^^^
+        CONFIG["validation_threshold"]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\day_10\mission_d\transform\transform.py", line 99, in transform_rows
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Validation threshold failed for patient_master: 92.54% valid
+2026-12-31 12:15:52,675 | ERROR | ETL pipeline failed: Validation threshold failed for patient_master: 92.54% valid
+2026-12-31 12:16:44,273 | INFO | Healthcare ETL started. Batch ID: BATCH-20261231121644
+2026-12-31 12:16:44,273 | INFO | Processing dataset: department_master
+2026-12-31 12:16:44,805 | INFO | department_master: extracted 10 rows
+2026-12-31 12:16:44,836 | INFO | department_master completed: read=10 inserted=0 updated=10 rejected=0
+2026-12-31 12:16:44,836 | INFO | Processing dataset: doctor_master
+2026-12-31 12:16:44,855 | INFO | doctor_master: extracted 63 rows
+2026-12-31 12:16:44,885 | INFO | doctor_master completed: read=63 inserted=0 updated=63 rejected=0
+2026-12-31 12:16:44,885 | INFO | Processing dataset: patient_master
+2026-12-31 12:16:44,921 | INFO | patient_master: extracted 5415 rows
+2026-12-31 12:16:45,248 | ERROR | patient_master failed: 1292 (22007): Incorrect date value: '23/09/2024' for column 'registration_date' at row 1
+Traceback (most recent call last):
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Incorrect date value: '23/09/2024' for column 'registration_date' at row 1
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\day_10\mission_d\main.py", line 169, in process_dataset
+    inserted, updated = load_rows(
+                        ~~~~~~~~~^
+        settings["target_table"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        valid_rows
+        ^^^^^^^^^^
+    )
+    ^
+  File "D:\day_10\mission_d\load\load.py", line 37, in load_rows
+    cursor.executemany(
+    ~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+        [tuple(row[col] for col in columns) for row in rows]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.DataError: 1292 (22007): Incorrect date value: '23/09/2024' for column 'registration_date' at row 1
+2026-12-31 12:16:45,251 | ERROR | ETL pipeline failed: 1292 (22007): Incorrect date value: '23/09/2024' for column 'registration_date' at row 1
+2026-12-31 12:17:15,872 | INFO | Healthcare ETL started. Batch ID: BATCH-20261231121715
+2026-12-31 12:17:15,872 | INFO | Processing dataset: department_master
+2026-12-31 12:17:15,962 | INFO | department_master: extracted 10 rows
+2026-12-31 12:17:15,985 | INFO | department_master completed: read=10 inserted=0 updated=10 rejected=0
+2026-12-31 12:17:15,985 | INFO | Processing dataset: doctor_master
+2026-12-31 12:17:15,996 | INFO | doctor_master: extracted 63 rows
+2026-12-31 12:17:16,020 | INFO | doctor_master completed: read=63 inserted=0 updated=63 rejected=0
+2026-12-31 12:17:16,020 | INFO | Processing dataset: patient_master
+2026-12-31 12:17:16,046 | INFO | patient_master: extracted 5415 rows
+2026-12-31 12:17:16,401 | ERROR | patient_master failed: 1292 (22007): Incorrect date value: '' for column 'dob' at row 33
+Traceback (most recent call last):
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Incorrect date value: '' for column 'dob' at row 33
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\day_10\mission_d\main.py", line 169, in process_dataset
+    inserted, updated = load_rows(
+                        ~~~~~~~~~^
+        settings["target_table"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        valid_rows
+        ^^^^^^^^^^
+    )
+    ^
+  File "D:\day_10\mission_d\load\load.py", line 37, in load_rows
+    cursor.executemany(
+    ~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+        [tuple(row[col] for col in columns) for row in rows]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.DataError: 1292 (22007): Incorrect date value: '' for column 'dob' at row 33
+2026-12-31 12:17:16,404 | ERROR | ETL pipeline failed: 1292 (22007): Incorrect date value: '' for column 'dob' at row 33
+2026-12-31 12:21:20,551 | INFO | Healthcare ETL started. Batch ID: BATCH-20261231122120
+2026-12-31 12:21:20,665 | INFO | Processing dataset: department_master
+2026-12-31 12:21:21,649 | INFO | department_master: extracted 10 rows
+2026-12-31 12:21:21,684 | INFO | department_master completed: read=10 inserted=0 updated=10 rejected=0
+2026-12-31 12:21:21,685 | INFO | Processing dataset: doctor_master
+2026-12-31 12:21:21,701 | INFO | doctor_master: extracted 63 rows
+2026-12-31 12:21:21,733 | INFO | doctor_master completed: read=63 inserted=0 updated=63 rejected=0
+2026-12-31 12:21:21,733 | INFO | Processing dataset: patient_master
+2026-12-31 12:21:21,770 | INFO | patient_master: extracted 5415 rows
+2026-12-31 12:21:22,381 | ERROR | patient_master failed: 1292 (22007): Incorrect date value: '' for column 'dob' at row 33
+Traceback (most recent call last):
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Incorrect date value: '' for column 'dob' at row 33
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\day_10\mission_d\main.py", line 169, in process_dataset
+    inserted, updated = load_rows(
+                        ~~~~~~~~~^
+        settings["target_table"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        valid_rows
+        ^^^^^^^^^^
+    )
+    ^
+  File "D:\day_10\mission_d\load\load.py", line 37, in load_rows
+    cursor.executemany(
+    ~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+        [tuple(row[col] for col in columns) for row in rows]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.DataError: 1292 (22007): Incorrect date value: '' for column 'dob' at row 33
+2026-12-31 12:21:22,389 | ERROR | ETL pipeline failed: 1292 (22007): Incorrect date value: '' for column 'dob' at row 33
+2026-12-31 12:23:02,270 | INFO | Healthcare ETL started. Batch ID: BATCH-20261231122302
+2026-12-31 12:23:02,270 | INFO | Processing dataset: department_master
+2026-12-31 12:23:02,396 | INFO | department_master: extracted 10 rows
+2026-12-31 12:23:02,421 | INFO | department_master completed: read=10 inserted=0 updated=10 rejected=0
+2026-12-31 12:23:02,421 | INFO | Processing dataset: doctor_master
+2026-12-31 12:23:02,433 | INFO | doctor_master: extracted 63 rows
+2026-12-31 12:23:02,459 | INFO | doctor_master completed: read=63 inserted=0 updated=63 rejected=0
+2026-12-31 12:23:02,459 | INFO | Processing dataset: patient_master
+2026-12-31 12:23:02,489 | INFO | patient_master: extracted 5415 rows
+2026-12-31 12:23:03,134 | INFO | patient_master completed: read=5415 inserted=34 updated=5381 rejected=0
+2026-12-31 12:23:03,136 | INFO | Processing dataset: appointments
+2026-12-31 12:23:03,174 | INFO | appointments: extracted 8460 rows
+2026-12-31 12:23:03,352 | ERROR | appointments failed: 1292 (22007): Incorrect datetime value: '15/04/2026 11:00' for column 'appointment_datetime' at row 5
+Traceback (most recent call last):
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Incorrect datetime value: '15/04/2026 11:00' for column 'appointment_datetime' at row 5
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\day_10\mission_d\main.py", line 169, in process_dataset
+    inserted, updated = load_rows(
+                        ~~~~~~~~~^
+        settings["target_table"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        valid_rows
+        ^^^^^^^^^^
+    )
+    ^
+  File "D:\day_10\mission_d\load\load.py", line 37, in load_rows
+    cursor.executemany(
+    ~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+        [tuple(row[col] for col in columns) for row in rows]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.DataError: 1292 (22007): Incorrect datetime value: '15/04/2026 11:00' for column 'appointment_datetime' at row 5
+2026-12-31 12:23:03,357 | ERROR | ETL pipeline failed: 1292 (22007): Incorrect datetime value: '15/04/2026 11:00' for column 'appointment_datetime' at row 5
+2026-12-31 12:23:30,238 | INFO | Healthcare ETL started. Batch ID: BATCH-20261231122330
+2026-12-31 12:23:30,238 | INFO | Processing dataset: department_master
+2026-12-31 12:23:30,307 | INFO | department_master: extracted 10 rows
+2026-12-31 12:23:30,331 | INFO | department_master completed: read=10 inserted=0 updated=10 rejected=0
+2026-12-31 12:23:30,331 | INFO | Processing dataset: doctor_master
+2026-12-31 12:23:30,345 | INFO | doctor_master: extracted 63 rows
+2026-12-31 12:23:30,371 | INFO | doctor_master completed: read=63 inserted=0 updated=63 rejected=0
+2026-12-31 12:23:30,371 | INFO | Processing dataset: patient_master
+2026-12-31 12:23:30,405 | INFO | patient_master: extracted 5415 rows
+2026-12-31 12:23:30,753 | INFO | patient_master completed: read=5415 inserted=0 updated=0 rejected=0
+2026-12-31 12:23:30,754 | INFO | Processing dataset: appointments
+2026-12-31 12:23:30,792 | INFO | appointments: extracted 8460 rows
+2026-12-31 12:23:31,224 | ERROR | appointments failed: 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`carepoint_dw`.`appointment`, CONSTRAINT `fk_appointment_department` FOREIGN KEY (`department_id`) REFERENCES `department` (`department_id`))
+Traceback (most recent call last):
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Cannot add or update a child row: a foreign key constraint fails (`carepoint_dw`.`appointment`, CONSTRAINT `fk_appointment_department` FOREIGN KEY (`department_id`) REFERENCES `department` (`department_id`))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\day_10\mission_d\main.py", line 169, in process_dataset
+    inserted, updated = load_rows(
+                        ~~~~~~~~~^
+        settings["target_table"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        valid_rows
+        ^^^^^^^^^^
+    )
+    ^
+  File "D:\day_10\mission_d\load\load.py", line 37, in load_rows
+    cursor.executemany(
+    ~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+        [tuple(row[col] for col in columns) for row in rows]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.IntegrityError: 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`carepoint_dw`.`appointment`, CONSTRAINT `fk_appointment_department` FOREIGN KEY (`department_id`) REFERENCES `department` (`department_id`))
+2026-12-31 12:23:31,226 | ERROR | ETL pipeline failed: 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`carepoint_dw`.`appointment`, CONSTRAINT `fk_appointment_department` FOREIGN KEY (`department_id`) REFERENCES `department` (`department_id`))
+2026-12-31 12:25:29,505 | INFO | Healthcare ETL started. Batch ID: BATCH-20261231122529
+2026-12-31 12:25:29,505 | INFO | Processing dataset: department_master
+2026-12-31 12:25:29,591 | INFO | department_master: extracted 10 rows
+2026-12-31 12:25:29,613 | INFO | department_master completed: read=10 inserted=0 updated=10 rejected=0
+2026-12-31 12:25:29,614 | INFO | Processing dataset: doctor_master
+2026-12-31 12:25:29,625 | INFO | doctor_master: extracted 63 rows
+2026-12-31 12:25:29,646 | INFO | doctor_master completed: read=63 inserted=0 updated=63 rejected=0
+2026-12-31 12:25:29,646 | INFO | Processing dataset: patient_master
+2026-12-31 12:25:29,672 | INFO | patient_master: extracted 5415 rows
+2026-12-31 12:25:29,902 | INFO | patient_master completed: read=5415 inserted=0 updated=0 rejected=0
+2026-12-31 12:25:29,903 | INFO | Processing dataset: appointments
+2026-12-31 12:25:29,932 | INFO | appointments: extracted 8460 rows
+2026-12-31 12:25:30,258 | ERROR | appointments failed: 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`carepoint_dw`.`appointment`, CONSTRAINT `fk_appointment_department` FOREIGN KEY (`department_id`) REFERENCES `department` (`department_id`))
+Traceback (most recent call last):
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Cannot add or update a child row: a foreign key constraint fails (`carepoint_dw`.`appointment`, CONSTRAINT `fk_appointment_department` FOREIGN KEY (`department_id`) REFERENCES `department` (`department_id`))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\day_10\mission_d\main.py", line 169, in process_dataset
+    inserted, updated = load_rows(
+                        ~~~~~~~~~^
+        settings["target_table"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        valid_rows
+        ^^^^^^^^^^
+    )
+    ^
+  File "D:\day_10\mission_d\load\load.py", line 37, in load_rows
+    cursor.executemany(
+    ~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+        [tuple(row[col] for col in columns) for row in rows]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\tejup\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.IntegrityError: 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`carepoint_dw`.`appointment`, CONSTRAINT `fk_appointment_department` FOREIGN KEY (`department_id`) REFERENCES `department` (`department_id`))
+2026-12-31 12:25:30,262 | ERROR | ETL pipeline failed: 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`carepoint_dw`.`appointment`, CONSTRAINT `fk_appointment_department` FOREIGN KEY (`department_id`) REFERENCES `department` (`department_id`))

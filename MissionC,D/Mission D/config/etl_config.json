@@ -1,0 +1,67 @@
+{
+  "database": "carepoint_dw",
+  "source_directory": "D:/day_10/data/raw/data/raw",
+  "batch_id": "AUTO",
+  "validation_threshold": 0.95,
+  "datasets": {
+    "patient_master": {
+      "source_file": "patient_master.csv",
+      "target_table": "Patient",
+      "load_mode": "incremental",
+      "watermark_column": "updated_at"
+    },
+    "appointments": {
+      "source_file": "appointments.csv",
+      "target_table": "Appointment",
+      "load_mode": "incremental",
+      "watermark_column": "file_ingestion_time"
+    },
+    "department_master": {
+      "source_file": "department_master.csv",
+      "target_table": "Department",
+      "load_mode": "full"
+    },
+    "doctor_master": {
+      "source_file": "doctor_master.csv",
+      "target_table": "Doctor",
+      "load_mode": "full"
+    },
+    "visits": {
+      "source_file": "visits.csv",
+      "target_table": "Visit",
+      "load_mode": "full"
+    },
+    "lab_orders": {
+      "source_file": "lab_orders.csv",
+      "target_table": "Lab_Order",
+      "load_mode": "full"
+    },
+    "prescriptions": {
+      "source_file": "prescriptions.csv",
+      "target_table": "Prescription",
+      "load_mode": "full"
+    },
+    "pharmacy_dispensing": {
+      "source_file": "pharmacy_dispensing.csv",
+      "target_table": "Pharmacy_Dispensing",
+      "load_mode": "full"
+    },
+    "admissions_discharge": {
+      "source_file": "admissions_discharge.csv",
+      "target_table": "Admission",
+      "load_mode": "full"
+    },
+    "bills": {
+      "source_file": "bills.csv",
+      "target_table": "Bill",
+      "load_mode": "full"
+    },
+    "payments": {
+      "source_file": "payments.csv",
+      "target_table": "Payment",
+      "load_mode": "full"
+    }
+  }
+}
+
+
