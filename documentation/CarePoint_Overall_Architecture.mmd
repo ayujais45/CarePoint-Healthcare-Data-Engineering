@@ -1,0 +1,99 @@
+
+---
+title: CarePoint - Overall Healthcare Data Engineering Architecture
+---
+flowchart TB
+
+    subgraph SOURCE["1. HEALTHCARE SOURCE DATA"]
+        direction LR
+        S1["Patient Master"]
+        S2["Appointments and Visits"]
+        S3["Laboratory Orders"]
+        S4["Prescriptions and Pharmacy"]
+        S5["Bills and Payments"]
+        S6["Admissions and Discharge"]
+    end
+
+    subgraph DISCOVERY["2. DATA DISCOVERY AND PREPARATION"]
+        direction LR
+        A["MISSION A<br/>Source Profiling<br/>Data Discovery"]
+        B["MISSION B<br/>Data Cleaning<br/>Patient Identity Resolution"]
+        A --> B
+    end
+
+    subgraph PIPELINE["3. DATA INTEGRATION"]
+        D["MISSION D<br/>Modular Python ETL Pipeline<br/>Extract - Transform - Load"]
+    end
+
+    subgraph WAREHOUSE["4. CENTRALIZED DATA STORAGE"]
+        C[("MISSION C<br/>MySQL Healthcare<br/>Data Warehouse")]
+    end
+
+    subgraph QUALITY["5. PATIENT ANALYTICS AND DATA QUALITY"]
+        direction LR
+        E["MISSION E<br/>Patient Journey Analysis<br/>Clinical and Financial Reconciliation"]
+        F["MISSION F<br/>Data Quality Framework<br/>Validation and Quarantine<br/>Trusted Publication Gate"]
+        E --> F
+    end
+
+    subgraph INTELLIGENCE["6. BUSINESS INTELLIGENCE"]
+        direction LR
+        G["MISSION G<br/>SQL Business Intelligence<br/>Operational Analytics"]
+        H["MISSION H<br/>Management Dashboard<br/>KPIs and Visualizations"]
+        G --> H
+    end
+
+    subgraph ENGINEERING["7. CROSS-CUTTING ENGINEERING EXTENSIONS"]
+        direction LR
+        X1["Incident Scenarios"]
+        X2["Failure Injection"]
+        X3["Recovery and Remediation"]
+        X4["Validation and Evidence"]
+        X1 --> X2 --> X3 --> X4
+    end
+
+    subgraph OUTCOMES["8. BUSINESS OUTCOMES"]
+        direction LR
+        O1["Patient Journey Visibility"]
+        O2["Reliable Healthcare Data"]
+        O3["Operational Performance Insights"]
+        O4["Management Decision Support"]
+    end
+
+    SOURCE --> DISCOVERY
+    B --> D
+    D --> C
+    C --> E
+    C --> F
+    F --> G
+    H --> OUTCOMES
+    ENGINEERING -.-> PIPELINE
+    ENGINEERING -.-> QUALITY
+    ENGINEERING -.-> INTELLIGENCE
+
+    classDef source fill:#DCEEFF,stroke:#2878B8,color:#123B5D,stroke-width:2px
+    classDef discovery fill:#DDF5E5,stroke:#29965B,color:#14532D,stroke-width:2px
+    classDef pipeline fill:#EDE3FF,stroke:#8052C7,color:#482477,stroke-width:2px
+    classDef warehouse fill:#FFF0C9,stroke:#D69A16,color:#704B00,stroke-width:2px
+    classDef quality fill:#FFE1E8,stroke:#D94B72,color:#7F1937,stroke-width:2px
+    classDef intelligence fill:#DDF5F3,stroke:#188F89,color:#104F4B,stroke-width:2px
+    classDef engineering fill:#F0E7FF,stroke:#7954A5,color:#45266D,stroke-width:2px
+    classDef outcome fill:#E5F0D8,stroke:#63933D,color:#304F1D,stroke-width:2px
+
+    class S1,S2,S3,S4,S5,S6 source
+    class A,B discovery
+    class D pipeline
+    class C warehouse
+    class E,F quality
+    class G,H intelligence
+    class X1,X2,X3,X4 engineering
+    class O1,O2,O3,O4 outcome
+
+    style SOURCE fill:#F1F8FF,stroke:#2878B8,stroke-width:2px
+    style DISCOVERY fill:#F1FBF4,stroke:#29965B,stroke-width:2px
+    style PIPELINE fill:#F7F2FF,stroke:#8052C7,stroke-width:2px
+    style WAREHOUSE fill:#FFFAEB,stroke:#D69A16,stroke-width:2px
+    style QUALITY fill:#FFF3F6,stroke:#D94B72,stroke-width:2px
+    style INTELLIGENCE fill:#EFFBFA,stroke:#188F89,stroke-width:2px
+    style ENGINEERING fill:#F8F3FF,stroke:#7954A5,stroke-width:2px
+    style OUTCOMES fill:#F4F9EE,stroke:#63933D,stroke-width:2px
