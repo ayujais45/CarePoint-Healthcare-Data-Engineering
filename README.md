@@ -178,7 +178,3 @@ The final solution will provide an integrated healthcare data engineering workfl
 The platform aims to deliver reliable management analytics, traceable data quality results, repeatable ETL execution and a complete operational view of the patient journey.
 
 ---
-
-**Project:** CarePoint – Healthcare Operations & Patient Journey Intelligence Platform  
-**Hackathon:** Day 10 – Healthcare Data Engineering Capstone  
-**Repository:** [CarePoint-Healthcare-Data-Engineering](https://github.com/ayujais45/CarePoint-Healthcare-Data-Engineering)
