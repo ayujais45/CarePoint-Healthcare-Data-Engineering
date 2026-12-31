@@ -56,11 +56,11 @@ Additional files in `data/incremental/` and `data/answer_key/` support increment
 
 | Team member | Assigned responsibilities |
 |---|---|
-| Nivas | Mission A – Source Profiling and Data Discovery; Mission B – Cleaning and Patient Identity Resolution |
-| Pallavi | Mission C – MySQL Healthcare Data Warehouse; Mission D – Modular Python ETL Pipeline |
-| Ayushi | Mission E – Patient Journey and Reconciliation; Mission F – Data Quality Framework |
-| Koushik | Mission G – SQL Business Intelligence; Mission H – Management Dashboard |
-| Navadeep | Mandatory Real-World Incident Cards and Engineering Extensions |
+| Chalamsetty Nivas Krishna | Mission A – Source Profiling and Data Discovery; Mission B – Cleaning and Patient Identity Resolution |
+| Jangam Pallavi | Mission C – MySQL Healthcare Data Warehouse; Mission D – Modular Python ETL Pipeline |
+| Ayushi Jaiswal | Mission E – Patient Journey and Reconciliation; Mission F – Data Quality Framework |
+| Yerraguntla Koushik | Mission G – SQL Business Intelligence; Mission H – Management Dashboard |
+| Duttala Navadeep Reddy | Mandatory Real-World Incident Cards and Engineering Extensions |
 
 ## Mission E – Patient Journey and Reconciliation
 
