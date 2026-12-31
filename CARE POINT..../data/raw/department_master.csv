@@ -1,0 +1,11 @@
+department_id,department_name,department_type,active_flag
+D01,General Medicine,CLINICAL,Y
+D02,Cardiology,CLINICAL,Y
+D03,Orthopaedics,CLINICAL,Y
+D04,Paediatrics,CLINICAL,Y
+D05,ENT,CLINICAL,Y
+D06,Dermatology,CLINICAL,Y
+D07,Emergency,EMERGENCY,Y
+D08,Gynaecology,CLINICAL,Y
+D09,Old Wellness Unit,CLINICAL,N
+D10,Neurology,CLINICAL,Y

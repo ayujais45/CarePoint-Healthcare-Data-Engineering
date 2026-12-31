@@ -1,0 +1,5 @@
+check,rows
+Bill net amount differs from charges minus discount,100
+Zero or negative payment amount,15
+Repeated transaction reference,100
+"Zero, negative or blank prescribed quantity",60
